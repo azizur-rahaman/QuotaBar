@@ -1,0 +1,31 @@
+appId: com.azizur.quotabar
+productName: QuotaBar
+copyright: Copyright © 2026 Azizur Rahaman (azizurrahaman.com)
+directories:
+  output: dist
+files:
+  - dist-electron/**/*
+  - out/**/*
+  - package.json
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch:
+        - universal
+    - target: zip
+      arch:
+        - universal
+  extendInfo:
+    LSUIElement: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

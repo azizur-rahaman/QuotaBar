@@ -1,0 +1,38 @@
+{
+  "name": "quotabar",
+  "version": "1.0.0",
+  "description": "Multi-account Antigravity quota monitor, reset tracker, and guided switcher for macOS and Windows",
+  "author": {
+    "name": "Azizur Rahaman",
+    "url": "https://azizurrahaman.com"
+  },
+  "homepage": "https://azizurrahaman.com",
+  "main": "dist-electron/electron/main.js",
+  "private": true,
+  "scripts": {
+    "dev:next": "next dev -p 3190",
+    "build:next": "next build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:next && npm run build:electron",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "pack:mac": "npm run build && electron-builder --mac",
+    "pack:win": "npm run build && electron-builder --win",
+    "pack:all": "npm run build && electron-builder --mac --win"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
