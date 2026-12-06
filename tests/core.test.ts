@@ -185,12 +185,13 @@ I1205 11:55:38.443676 1 server_oauth.go:226] OAuth: authenticated successfully a
   });
 
   it("builds Windows and macOS browser preference roots", () => {
+    const norm = (s: string) => s.replace(/\\/g, "/");
     const winRoots = browserProfileRoots("win32", "C:\\Users\\Me", "C:\\Users\\Me\\AppData\\Local");
-    expect(winRoots.some((r) => r.includes("Google") && r.includes("Chrome"))).toBe(true);
-    expect(winRoots.some((r) => r.includes("Edge"))).toBe(true);
+    expect(winRoots.some((r) => norm(r).includes("Google/Chrome"))).toBe(true);
+    expect(winRoots.some((r) => norm(r).includes("Edge"))).toBe(true);
 
     const macRoots = browserProfileRoots("darwin", "/Users/me");
-    expect(macRoots.some((r) => r.includes("Library/Application Support/Google/Chrome"))).toBe(true);
+    expect(macRoots.some((r) => norm(r).includes("Library/Application Support/Google/Chrome"))).toBe(true);
   });
 
   it("round-trips accounts and settings on disk", () => {
